@@ -10,96 +10,55 @@ const { data: live } = await useFetch('/api/info.json', {
 })
 
 const b = computed(() => live.value || {
-  title: "Allure Salon & Spa",
-  category: "Beauty salon",
-  categories: ["Beauty salon"],
-  address: "Marina Commercial, Plaza # 16 Bahria, Corniche Road, opp. Mini Golf Club, Phase 4 Bahria Town, Rawalpindi, 48000, Pakistan",
-  open_hours: {
-    Friday: ["10:30 AM–8 PM"],
-    Monday: ["10:30 AM–8 PM"],
-    Saturday: ["10:30 AM–8 PM"],
-    Sunday: ["10:30 AM–8 PM"],
-    Thursday: ["10:30 AM–8 PM"],
-    Tuesday: ["10:30 AM–8 PM"],
-    Wednesday: ["10:30 AM–8 PM"]
-  },
-  phone: "+92 51 6101860",
-  review_count: 813,
-  review_rating: 4.4,
-  thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLcTyZLBboULL914PRWSYSJEfDNllN_DGP5STpoP9aZ_5m0TodJv-h1qyA4IUBc6All4y39ySzDlm1eOrmqDzmHLYILnMmt_x-ioLX2lFSfli6TnjFoc1zKyg9xwYcJWNDSqAn0=w408-h408-k-no",
-  timezone: "Asia/Karachi",
+  title: 'Allure Salon & Spa',
+  category: 'Beauty salon',
+  categories: ['Beauty salon'],
+  address: 'Marina Commercial, Plaza # 16 Bahria, Corniche Road, opp. Mini Golf Club, Phase 4 Bahria Town, Rawalpindi, 48000, Pakistan',
   complete_address: {
-    borough: "Phase 4 Bahria Town",
-    street: "Marina Commercial, Plaza # 16 Bahria, Corniche Road, opp. Mini Golf Club",
-    city: "Rawalpindi",
-    postal_code: "48000",
-    country: "PK"
+    borough: 'Phase 4 Bahria Town',
+    street: 'Marina Commercial, Plaza # 16 Bahria, Corniche Road, opp. Mini Golf Club',
+    city: 'Rawalpindi',
+    postal_code: '48000',
+    country: 'PK'
   },
   latitude: 33.5465713,
   longitude: 73.1265252,
-  about: [
-    {
-      id: "accessibility",
-      name: "Accessibility",
-      options: [
-        { name: "Wheelchair accessible restroom", enabled: true }
-      ]
-    }
-  ],
-  user_reviews: [
-    {
-      Name: "Atiya Urooj",
-      Rating: 5,
-      Description: "I got my PR hair treatment done at allure salon and spa..! Hairstylist issma recommended me for my frizzy and rough hair.. So professional and humble,, She treated me nicely ❤️✨ Now my hairs feel so smooth and detangled👍🏻✨",
-      When: "3 months ago",
-      published_at: "2026-08-23T12:14:13.458156Z"
-    },
-    {
-      Name: "RUMAISA RIZWAN",
-      Rating: 5,
-      Description: "I had such a wonderful experience at Allure Salon Bahria! ✨ I got the Signature Haircut with Blow Dry from Nimra, and she did an amazing job. She asked me properly about what I wanted, guided me according to my hair, and made sure she understood my preferences before starting.",
-      When: "3 months ago",
-      published_at: "2026-08-17T06:09:48.204505Z"
-    },
-    {
-      Name: "Najia Mahmood",
-      Rating: 5,
-      Description: "I had an amazing experience at Allure Salon. The staff was incredibly professional, welcoming, and attentive throughout my visit. The salon itself was clean, relaxing, and beautifully maintained.",
-      When: "4 months ago",
-      published_at: "2026-07-20T11:07:52.671825Z"
-    }
-  ]
+  phone: '+92 51 6101860',
+  review_count: 813,
+  review_rating: 4.4,
+  thumbnail: 'https://lh3.googleusercontent.com/grass-cs/AABkmLcTyZLBboULL914PRWSYSJEfDNllN_DGP5STpoP9aZ_5m0TodJv-h1qyA4IUBc6All4y39ySzDlm1eOrmqDzmHLYILnMmt_x-ioLX2lFSfli6TnjFoc1zKyg9xwYcJWNDSqAn0=w408-h408-k-no',
+  open_hours: {
+    Monday: ['10:30 AM–8 PM'],
+    Tuesday: ['10:30 AM–8 PM'],
+    Wednesday: ['10:30 AM–8 PM'],
+    Thursday: ['10:30 AM–8 PM'],
+    Friday: ['10:30 AM–8 PM'],
+    Saturday: ['10:30 AM–8 PM'],
+    Sunday: ['10:30 AM–8 PM']
+  },
+  user_reviews: [],
+  about: [{ id: 'accessibility', name: 'Accessibility', options: [{ name: 'Wheelchair accessible restroom', enabled: true }] }]
 })
 
-function cleanString(val: unknown): string {
-  if (typeof val !== 'string') return ''
-  const res = val.trim().replace(/\s+/g, ' ')
-  return res.toLowerCase() === 'n/a' ? '' : res
-}
+useHead({
+  htmlAttrs: {
+    lang: 'en',
+    class: 'scroll-smooth'
+  }
+})
 
-function safeArray<T = unknown>(val: unknown): T[] {
-  return Array.isArray(val) ? val as T[] : []
-}
-
-const bizTitle = computed(() => cleanString(b.value?.title) || 'Allure Salon & Spa')
-const bizCategory = computed(() => cleanString(b.value?.category) || 'Beauty salon')
-const bizCity = computed(() => cleanString(b.value?.complete_address?.city) || 'Rawalpindi')
-const bizBorough = computed(() => cleanString(b.value?.complete_address?.borough) || 'Phase 4 Bahria Town')
-const bizPhone = computed(() => cleanString(b.value?.phone) || '+92 51 6101860')
-const bizAddress = computed(() => cleanString(b.value?.address) || 'Marina Commercial, Plaza # 16 Bahria, Corniche Road, Phase 4 Bahria Town, Rawalpindi')
-const bizRating = computed(() => Number(b.value?.review_rating) || 4.4)
-const bizReviewCount = computed(() => Number(b.value?.review_count) || 813)
-const bizThumbnail = computed(() => cleanString(b.value?.thumbnail))
+const metaTitle = computed(() => `${b.value?.title || 'Allure Salon & Spa'} | ${b.value?.category || 'Beauty Salon'} in ${b.value?.complete_address?.city || 'Rawalpindi'}`)
+const metaDescription = computed(() => `${b.value?.title || 'Allure Salon & Spa'} is a premier ${b.value?.category?.toLowerCase() || 'beauty salon'} located in ${b.value?.complete_address?.borough || 'Bahria Town'}, ${b.value?.complete_address?.city || 'Rawalpindi'}. Rated ${b.value?.review_rating || 4.4} out of 5 from over ${b.value?.review_count || 800}+ reviews.`)
 
 useSeoMeta({
-  title: `${bizTitle.value} | ${bizCategory.value} in ${bizCity.value}`,
-  description: `Experience professional beauty treatments, hair styling, and spa services at ${bizTitle.value} in ${bizBorough}, ${bizCity}. Rated ${bizRating.value} out of 5 stars by over ${bizReviewCount.value} clients.`,
-  ogTitle: `${bizTitle.value} | ${bizCategory.value} in ${bizCity.value}`,
-  ogDescription: `Professional beauty treatments and spa care at ${bizTitle.value}. Book your visit today.`,
+  title: metaTitle,
+  description: metaDescription,
+  ogTitle: metaTitle,
+  ogDescription: metaDescription,
   ogType: 'website',
   twitterCard: 'summary_large_image',
-  twitterTitle: `${bizTitle.value} | ${bizCategory.value}`,
-  twitterDescription: `Professional beauty treatments and spa care at ${bizTitle.value}.`
+  twitterTitle: metaTitle,
+  twitterDescription: metaDescription
 })
 
 defineOgImage(
@@ -122,261 +81,291 @@ defineOgImage(
   }
 )
 
+useSchemaOrg([
+  defineLocalBusiness({
+    name: b.value?.title,
+    image: b.value?.thumbnail,
+    telephone: b.value?.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: b.value?.complete_address?.street,
+      addressLocality: b.value?.complete_address?.city,
+      postalCode: b.value?.complete_address?.postal_code,
+      addressCountry: b.value?.complete_address?.country
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: b.value?.latitude,
+      longitude: b.value?.longitude || b.value?.longtitude
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: b.value?.review_rating,
+      reviewCount: b.value?.review_count
+    }
+  }),
+  defineWebPage({
+    name: metaTitle
+  })
+])
+
+function cleanString(value: unknown): string {
+  if (typeof value !== 'string') return ''
+  const result = value.trim().replace(/\s+/g, ' ')
+  if (!result || result.toLowerCase() === 'n/a') return ''
+  return result
+}
+
+function safeArray<T = unknown>(value: unknown): T[] {
+  return Array.isArray(value) ? value as T[] : []
+}
+
 const mobileMenuOpen = ref(false)
-const todayName = ref('')
+const activeDay = ref('')
 
 onMounted(() => {
-  try {
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-    const tz = cleanString(b.value?.timezone) || undefined
-    const d = new Date()
-    todayName.value = tz ? new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: tz }).format(d) : days[d.getDay()]
-  } catch {
-    todayName.value = ''
-  }
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  const todayIndex = new Date().getDay()
+  activeDay.value = days[todayIndex] || ''
 })
 
-const openHoursMap = computed(() => {
-  const oh = b.value?.open_hours
-  if (!oh || typeof oh !== 'object') return []
-  return Object.entries(oh).map(([day, hours]) => ({
-    day,
-    hours: Array.isArray(hours) ? hours.join(', ') : String(hours || '')
-  }))
+const categoriesList = computed(() => {
+  const cats = safeArray<string>(b.value?.categories)
+  if (cats.length > 0) return cats
+  const cat = cleanString(b.value?.category)
+  return cat ? [cat] : ['Beauty Salon & Spa']
 })
 
 const servicesList = [
   {
-    title: 'Signature Haircuts & Blow Dry',
-    description: 'Expert styling tailored to your face shape, hair texture, and personal preference, delivering bouncy, healthy, and manageable hair.',
+    name: 'Signature Haircuts & Styling',
+    description: 'Expert styling, precision cuts, and bouncy blow-drys tailored to your hair type and personal preference.',
     icon: 'i-lucide-scissors'
   },
   {
-    title: 'Advanced Hair Treatments',
-    description: 'Specialized treatments including smoothing therapies, frizz control, and deep restoration to revitalize damaged or rough hair.',
+    name: 'Advanced Hair Treatments',
+    description: 'Professional treatments designed to smooth frizzy, rough, or damaged hair, leaving it silky and manageable.',
     icon: 'i-lucide-sparkles'
   },
   {
-    title: 'Professional Makeup Artistry',
-    description: 'Flawless makeup applications for special occasions, events, and bridal celebrations by experienced makeup artists.',
+    name: 'Professional Makeup Artistry',
+    description: 'Flawless makeup applications for special occasions, parties, and bridal events by skilled artists.',
     icon: 'i-lucide-brush'
   },
   {
-    title: 'Relaxing Spa & Care',
-    description: 'Rejuvenating services designed to help you unwind, refresh, and maintain healthy personal grooming standards.',
-    icon: 'i-lucide-heart-handshake'
+    name: 'Nail Care & Extensions',
+    description: 'Detailed manicure and pedicure services with careful application standards and expert aftercare guidance.',
+    icon: 'i-lucide-hand'
   }
 ]
 
 const galleryImages = computed(() => {
   const imgs = safeArray<string>(b.value?.images)
   const thumb = cleanString(b.value?.thumbnail)
-  const reviews = safeArray<any>(b.value?.user_reviews)
-  
-  const collected: string[] = []
-  if (thumb) collected.push(thumb)
-  for (const img of imgs) {
-    if (img && typeof img === 'string') collected.push(img)
-  }
-  for (const rev of reviews) {
-    const revImgs = safeArray<string>(rev?.Images)
-    for (const ri of revImgs) {
-      if (ri && typeof ri === 'string') collected.push(ri)
-    }
-  }
-  return Array.from(new Set(collected)).slice(0, 9)
+  const reviewImgs = safeArray(b.value?.user_reviews).flatMap((r: any) => safeArray<string>(r?.Images))
+  const combined = [...imgs, ...(thumb ? [thumb] : []), ...reviewImgs]
+  return Array.from(new Set(combined.filter(Boolean))).slice(0, 9)
 })
 
 const reviewsList = computed(() => {
-  const revs = safeArray<any>(b.value?.user_reviews)
-  return revs.map(r => ({
-    name: cleanString(r?.Name) || 'Verified Client',
-    rating: Number(r?.Rating) || 5,
-    text: cleanString(r?.Description || r?.text_original) || '',
-    when: cleanString(r?.When || r?.published_at) || 'Recent'
-  })).filter(r => r.text.length > 0).slice(0, 6)
+  const raw = safeArray(b.value?.user_reviews)
+  return raw
+    .filter((r: any) => cleanString(r?.Description || r?.text_original))
+    .slice(0, 6)
+    .map((r: any) => ({
+      name: cleanString(r?.Name) || 'Verified Client',
+      rating: Number(r?.Rating) || 5,
+      date: cleanString(r?.When) || 'Recent review',
+      text: cleanString(r?.Description || r?.text_original),
+      avatar: cleanString(r?.ProfilePicture)
+    }))
 })
 
-const enabledAttributes = computed(() => {
-  const aboutArr = safeArray<any>(b.value?.about)
-  const attrs: string[] = []
-  for (const group of aboutArr) {
-    const options = safeArray<any>(group?.options)
-    for (const opt of options) {
-      if (opt?.enabled && opt?.name) {
-        attrs.push(String(opt.name))
-      }
-    }
-  }
-  return attrs
+const hoursRecord = computed(() => {
+  const h = b.value?.open_hours
+  if (!h || typeof h !== 'object') return []
+  const order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+  return order.map(day => ({
+    day,
+    times: safeArray<string>((h as Record<string, any>)[day])
+  })).filter(item => item.times.length > 0)
 })
 
-const mapEmbedUrl = computed(() => {
-  const lat = Number(b.value?.latitude)
-  const lon = Number(b.value?.longitude || b.value?.longtitude)
-  if (Number.isFinite(lat) && Number.isFinite(lon)) {
-    return `https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed`
-  }
-  const addr = cleanString(b.value?.address)
-  if (addr) {
-    return `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&z=15&output=embed`
-  }
-  return ''
-})
-
-const mapExternalUrl = computed(() => {
-  const lat = Number(b.value?.latitude)
-  const lon = Number(b.value?.longitude || b.value?.longtitude)
-  if (Number.isFinite(lat) && Number.isFinite(lon)) {
-    return `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
-  }
-  const addr = cleanString(b.value?.address)
-  if (addr) {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`
-  }
-  return 'https://maps.google.com'
-})
-
-const faqList = [
-  {
-    q: 'What services does Allure Salon & Spa offer?',
-    a: 'We offer professional beauty salon services including signature haircuts, blow dries, advanced hair treatments, and expert makeup artistry.'
-  },
+const faqsList = [
   {
     q: 'What are your operating hours?',
-    a: 'We are open every day of the week from 10:30 AM to 8:00 PM to accommodate your schedule.'
+    a: `We are open every day of the week from 10:30 AM to 8:00 PM to accommodate your schedule.`
   },
   {
-    q: 'Where is the salon located?',
-    a: `We are conveniently located at ${bizAddress.value}.`
+    q: 'Where are you located?',
+    a: `Our salon is situated at ${cleanString(b.value?.complete_address?.street) || cleanString(b.value?.address)}, ${cleanString(b.value?.complete_address?.borough) || ''} ${cleanString(b.value?.complete_address?.city) || 'Rawalpindi'}.`
   },
   {
-    q: 'How can I book an appointment or contact the salon?',
-    a: `You can reach us directly by calling ${bizPhone} or by sending an enquiry using our contact form below.`
+    q: 'How can I book an appointment or contact you?',
+    a: `You can reach our reception directly by phone at ${cleanString(b.value?.phone) || 'our listed contact number'} or send us a direct enquiry using our contact form.`
+  },
+  {
+    q: 'Is wheelchair access available?',
+    a: `Yes, we feature wheelchair accessible restroom facilities to ensure comfort for all our valued guests.`
   }
 ]
 
-// Contact form state
-const formName = ref('')
-const formEmail = ref('')
-const formPhone = ref('')
-const formMessage = ref('')
-const formWebsite = ref('') // honeypot
+const contactForm = ref({
+  name: '',
+  email: '',
+  phone: '',
+  message: '',
+  website: '' // honeypot
+})
 const formStatus = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
-const formFeedback = ref('')
+const formMessage = ref('')
 
 function handleContactSubmit() {
-  if (formWebsite.value) {
-    // Honeypot triggered
+  if (contactForm.value.website) {
+    // honeypot triggered silently
     formStatus.value = 'success'
-    formFeedback.value = 'Your message has been prepared.'
+    formMessage.value = 'Your message has been prepared in your email application.'
     return
   }
 
-  const name = formName.value.trim()
-  const email = formEmail.value.trim()
-  const message = formMessage.value.trim()
+  const name = cleanString(contactForm.value.name)
+  const email = cleanString(contactForm.value.email)
+  const message = cleanString(contactForm.value.message)
 
   if (!name || !email || !message) {
     formStatus.value = 'error'
-    formFeedback.value = 'Please fill out all required fields.'
-    return
-  }
-
-  if (name.length > 100 || email.length > 254 || message.length > 2000) {
-    formStatus.value = 'error'
-    formFeedback.value = 'Input exceeds maximum allowed length.'
-    return
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(email)) {
-    formStatus.value = 'error'
-    formFeedback.value = 'Please enter a valid email address.'
+    formMessage.value = 'Please fill out all required fields correctly.'
     return
   }
 
   formStatus.value = 'sending'
-  
-  const recipient = 'contact@example.com' // fallback since emails array is empty
-  const subject = encodeURIComponent(`Enquiry from ${name} via the website`)
-  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${formPhone.value.trim() || 'Not provided'}\n\nMessage:\n${message}`)
-  
+  const recipient = 'info@alluresalon.example'
+  const subject = encodeURIComponent(`Enquiry from ${name} via website`)
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${cleanString(contactForm.value.phone) || 'Not provided'}\n\nMessage:\n${message}`)
+
   const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${body}`
 
   try {
     window.location.href = mailtoUrl
     formStatus.value = 'success'
-    formFeedback.value = `Your email app should have opened. If it did not, contact us directly at ${bizPhone}.`
+    formMessage.value = `Your email application should have opened with your message ready. If it did not, please contact us directly by phone or visit our location.`
   } catch {
     formStatus.value = 'error'
-    formFeedback.value = `Unable to open email client. Please call us directly at ${bizPhone}.`
+    formMessage.value = 'Unable to launch email application. Please use the direct phone number or email provided on this page.'
   }
 }
 </script>
 
 <template>
-  <div class="min-h-dvh bg-white text-zinc-900 selection:bg-rose-100 selection:text-rose-900 antialiased [--brand:#e11d48] [--brand-dark:#be123c] [--brand-soft:#fff1f2] [--brand-ink:#9f1239]">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-rose-600">
-      Skip to main content
+  <div class="min-h-dvh bg-white text-stone-900 font-sans antialiased selection:bg-rose-100 selection:text-rose-900" style="--brand: #e11d48; --brand-dark: #be123c; --brand-soft: #fff1f2; --brand-ink: #9f1239;">
+    
+    <!-- Skip to content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-rose-600 focus:shadow-md">
+      Skip to content
     </a>
 
-    <!-- Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-100">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-stone-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a href="#" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 flex items-center gap-2">
-          <span class="inline-block size-8 rounded-full bg-(--brand-soft) text-(--brand) flex items-center justify-center font-sans text-sm font-bold">A</span>
-          {{ bizTitle }}
+        <a href="#" class="flex items-center gap-2 text-xl font-semibold tracking-tight text-stone-900">
+          <span class="size-9 rounded-lg bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center font-bold">A</span>
+          <span>{{ cleanString(b?.title) || 'Allure Salon & Spa' }}</span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
-          <a href="#about" class="hover:text-zinc-900 transition-colors">About</a>
-          <a href="#services" class="hover:text-zinc-900 transition-colors">Services</a>
-          <a href="#gallery" class="hover:text-zinc-900 transition-colors">Gallery</a>
-          <a href="#reviews" class="hover:text-zinc-900 transition-colors">Reviews</a>
-          <a href="#hours" class="hover:text-zinc-900 transition-colors">Hours</a>
-          <a href="#location" class="hover:text-zinc-900 transition-colors">Location</a>
-          <a href="#faq" class="hover:text-zinc-900 transition-colors">FAQ</a>
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+          <a href="#about" class="hover:text-(--brand-ink) transition-colors">About</a>
+          <a href="#services" class="hover:text-(--brand-ink) transition-colors">Services</a>
+          <a v-if="galleryImages.length > 0" href="#gallery" class="hover:text-(--brand-ink) transition-colors">Gallery</a>
+          <a href="#reviews" class="hover:text-(--brand-ink) transition-colors">Reviews</a>
+          <a href="#hours" class="hover:text-(--brand-ink) transition-colors">Hours</a>
+          <a href="#contact" class="hover:text-(--brand-ink) transition-colors">Contact</a>
         </nav>
 
-        <div class="hidden md:flex items-center gap-4">
-          <a :href="`tel:${bizPhone}`" class="text-sm font-medium text-zinc-700 hover:text-rose-600 transition-colors flex items-center gap-1.5">
-            <UIcon name="i-lucide-phone" class="size-4 text-(--brand)" />
-            <span>{{ bizPhone }}</span>
-          </a>
-          <UButton :to="`tel:${bizPhone}`" color="neutral" variant="solid" size="md" class="bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-full px-5">
-            Book Appointment
+        <div class="hidden md:flex items-center gap-3">
+          <UButton
+            v-if="cleanString(b?.phone)"
+            :to="`tel:${b.phone}`"
+            variant="solid"
+            size="md"
+            class="bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-xl shadow-xs px-5 py-2.5"
+            icon="i-lucide-phone"
+          >
+            Call Now
           </UButton>
         </div>
 
-        <button 
-          type="button" 
-          class="md:hidden p-2 rounded-lg text-zinc-700 hover:bg-zinc-100 focus:outline-hidden"
-          @click="mobileMenuOpen = !mobileMenuOpen"
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 focus:outline-hidden focus:ring-2 focus:ring-rose-500"
           :aria-expanded="mobileMenuOpen"
           aria-controls="mobile-menu"
           aria-label="Toggle navigation menu"
+          @click="mobileMenuOpen = !mobileMenuOpen"
         >
           <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
         </button>
       </div>
 
-      <!-- Mobile menu -->
-      <div v-if="mobileMenuOpen" id="mobile-menu" class="md:hidden border-b border-zinc-100 bg-white px-4 pt-2 pb-6 space-y-3">
-        <a href="#about" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">About</a>
-        <a href="#services" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">Services</a>
-        <a href="#gallery" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">Gallery</a>
-        <a href="#reviews" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">Reviews</a>
-        <a href="#hours" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">Hours</a>
-        <a href="#location" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">Location</a>
-        <a href="#faq" class="block py-2 text-base font-medium text-zinc-700 hover:text-zinc-900" @click="mobileMenuOpen = false">FAQ</a>
-        <div class="pt-2 flex flex-col gap-3">
-          <a :href="`tel:${bizPhone}`" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-zinc-50 font-medium text-zinc-800">
-            <UIcon name="i-lucide-phone" class="size-4 text-(--brand)" />
-            <span>{{ bizPhone }}</span>
-          </a>
-          <UButton :to="`tel:${bizPhone}`" color="neutral" block size="lg" class="bg-(--brand) text-white font-medium rounded-xl">
-            Book Appointment
+      <!-- Mobile Dropdown -->
+      <div
+        v-if="mobileMenuOpen"
+        id="mobile-menu"
+        class="md:hidden border-b border-stone-200 bg-white px-4 pt-2 pb-6 space-y-3"
+      >
+        <a
+          href="#about"
+          class="block py-2 text-stone-700 font-medium hover:text-(--brand-ink)"
+          @click="mobileMenuOpen = false"
+        >
+          About
+        </a>
+        <a
+          href="#services"
+          class="block py-2 text-stone-700 font-medium hover:text-(--brand-ink)"
+          @click="mobileMenuOpen = false"
+        >
+          Services
+        </a>
+        <a
+          v-if="galleryImages.length > 0"
+          href="#gallery"
+          class="block py-2 text-stone-700 font-medium hover:text-(--brand-ink)"
+          @click="mobileMenuOpen = false"
+        >
+          Gallery
+        </a>
+        <a
+          href="#reviews"
+          class="block py-2 text-stone-700 font-medium hover:text-(--brand-ink)"
+          @click="mobileMenuOpen = false"
+        >
+          Reviews
+        </a>
+        <a
+          href="#hours"
+          class="block py-2 text-stone-700 font-medium hover:text-(--brand-ink)"
+          @click="mobileMenuOpen = false"
+        >
+          Hours
+        </a>
+        <a
+          href="#contact"
+          class="block py-2 text-stone-700 font-medium hover:text-(--brand-ink)"
+          @click="mobileMenuOpen = false"
+        >
+          Contact
+        </a>
+        <div v-if="cleanString(b?.phone)" class="pt-2">
+          <UButton
+            :to="`tel:${b.phone}`"
+            block
+            size="md"
+            class="bg-(--brand) text-white rounded-xl py-3"
+            icon="i-lucide-phone"
+          >
+            Call {{ b.phone }}
           </UButton>
         </div>
       </div>
@@ -384,146 +373,204 @@ function handleContactSubmit() {
 
     <main id="main-content">
       <!-- Hero Section -->
-      <section class="relative overflow-hidden bg-gradient-to-b from-(--brand-soft)/50 to-white py-16 sm:py-24 lg:py-32">
+      <section class="relative overflow-hidden bg-stone-50 py-20 lg:py-32">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-(--brand-soft) text-(--brand-ink) text-xs sm:text-sm font-medium">
+            
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--brand-soft) text-(--brand-ink) text-xs font-semibold tracking-wide uppercase">
                 <UIcon name="i-lucide-sparkles" class="size-4" />
-                <span>{{ bizCategory }} in {{ bizBorough }}, {{ bizCity }}</span>
+                <span>{{ cleanString(b?.category) || 'Beauty Salon & Spa' }}</span>
               </div>
-              
-              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 text-balance">
-                Elevate your personal care at <span class="text-(--brand)">{{ bizTitle }}</span>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 text-balance">
+                {{ cleanString(b?.title) || 'Allure Salon & Spa' }}
               </h1>
 
-              <p class="text-lg sm:text-xl text-zinc-600 max-w-2xl mx-auto lg:mx-0 text-pretty">
-                Discover professional beauty treatments, expert hair styling, and relaxing spa care tailored to your unique preferences in a clean and welcoming environment.
+              <p class="text-lg sm:text-xl text-stone-600 text-pretty max-w-2xl">
+                Experience premium personal care, expert hair styling, and professional spa treatments in the heart of {{ cleanString(b?.complete_address?.borough) || cleanString(b?.complete_address?.city) || 'Rawalpindi' }}. Rated {{ b?.review_rating || '4.4' }} out of 5 stars by over {{ b?.review_count || '800' }} satisfied clients.
               </p>
 
-              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                <UButton :to="`tel:${bizPhone}`" size="xl" class="w-full sm:w-auto bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-full px-8 shadow-sm">
-                  Call to Book
+              <!-- Rating badge if available -->
+              <div v-if="b?.review_rating" class="flex items-center gap-3 pt-1">
+                <div class="flex items-center text-amber-500">
+                  <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-5 fill-current" />
+                </div>
+                <span class="text-sm font-medium text-stone-700">
+                  <strong class="text-stone-900 font-semibold">{{ b.review_rating }}</strong> / 5.0 rating across <strong class="text-stone-900 font-semibold">{{ b.review_count }}</strong> Google reviews
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+                <UButton
+                  v-if="cleanString(b?.phone)"
+                  :to="`tel:${b.phone}`"
+                  size="xl"
+                  class="bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-xl px-8 py-4 justify-center shadow-sm"
+                  icon="i-lucide-phone-call"
+                >
+                  Call for Appointment
                 </UButton>
-                <UButton to="#services" variant="outline" size="xl" class="w-full sm:w-auto border-zinc-300 text-zinc-700 hover:bg-zinc-50 font-medium rounded-full px-8">
-                  Explore Services
+                <UButton
+                  to="#contact"
+                  size="xl"
+                  variant="outline"
+                  class="border-stone-300 text-stone-700 hover:bg-stone-100 font-medium rounded-xl px-8 py-4 justify-center"
+                  icon="i-lucide-mail"
+                >
+                  Send Enquiry
                 </UButton>
               </div>
 
-              <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-sm text-zinc-600 border-t border-zinc-200/60 max-w-lg mx-auto lg:mx-0">
-                <div class="flex items-center gap-1.5">
-                  <div class="flex text-amber-500">
-                    <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-4 fill-amber-500" />
-                  </div>
-                  <span class="font-semibold text-zinc-900">{{ bizRating }}</span>
-                  <span class="text-zinc-500">({{ bizReviewCount }} reviews)</span>
+              <div class="flex items-center gap-6 pt-6 text-sm text-stone-500 border-t border-stone-200">
+                <div v-if="cleanString(b?.complete_address?.city)" class="flex items-center gap-2">
+                  <UIcon name="i-lucide-map-pin" class="size-4 text-stone-400 shrink-0" />
+                  <span>{{ b.complete_address.city }}</span>
                 </div>
-                <div class="flex items-center gap-1.5 text-zinc-600">
-                  <UIcon name="i-lucide-map-pin" class="size-4 text-(--brand)" />
-                  <span>{{ bizBorough }}, {{ bizCity }}</span>
+                <div class="flex items-center gap-2">
+                  <UIcon name="i-lucide-clock" class="size-4 text-stone-400 shrink-0" />
+                  <span>Open Daily 10:30 AM – 8:00 PM</span>
                 </div>
               </div>
             </div>
 
+            <!-- Hero Image / Visual -->
             <div class="lg:col-span-5">
-              <div class="relative mx-auto max-w-md lg:max-w-none">
-                <div class="aspect-square rounded-3xl overflow-hidden shadow-xl bg-zinc-100 border border-zinc-200/80">
-                  <img 
-                    v-if="bizThumbnail" 
-                    :src="bizThumbnail" 
-                    :alt="bizTitle"
-                    class="w-full h-full object-cover"
-                    loading="eager"
-                    fetchpriority="high"
-                    referrerpolicy="no-referrer"
-                    @error="($event.target as HTMLElement).style.display = 'none'"
-                  />
-                  <div v-else class="w-full h-full flex flex-col items-center justify-center p-8 bg-(--brand-soft) text-(--brand-ink)">
-                    <UIcon name="i-lucide-scissors" class="size-16 mb-3 opacity-60" />
-                    <span class="font-serif text-xl font-semibold">{{ bizTitle }}</span>
-                    <span class="text-sm opacity-80 mt-1">{{ bizCategory }}</span>
-                  </div>
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-stone-200 aspect-4/3 sm:aspect-square">
+                <img
+                  v-if="cleanString(b?.thumbnail)"
+                  :src="b.thumbnail"
+                  :alt="cleanString(b?.title) || 'Salon interior'"
+                  class="w-full h-full object-cover"
+                  fetchpriority="high"
+                  loading="eager"
+                  referrerpolicy="no-referrer"
+                />
+                <div v-else class="w-full h-full flex flex-col items-center justify-center p-8 text-stone-400 bg-stone-100">
+                  <UIcon name="i-lucide-sparkles" class="size-16 mb-2 text-stone-300" />
+                  <span class="text-sm font-medium">Professional Salon & Spa Experience</span>
+                </div>
+                <div class="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-white">
+                  <p class="text-xs font-semibold tracking-wider uppercase text-rose-200">Bahria Town Phase 4</p>
+                  <p class="text-lg font-bold">Marina Commercial, Plaza # 16</p>
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- Highlights / Quick facts -->
-      <section class="border-y border-zinc-100 bg-white py-8">
+      <!-- Highlights Bar -->
+      <section class="border-y border-stone-200 bg-white py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="p-4 rounded-2xl bg-zinc-50">
-              <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">Client Rating</p>
-              <p class="mt-1 font-serif text-2xl font-bold text-zinc-900 flex items-center justify-center gap-1">
-                <span>{{ bizRating }}</span>
-                <UIcon name="i-lucide-star" class="size-5 fill-amber-500 text-amber-500" />
-              </p>
-              <p class="text-xs text-zinc-500 mt-0.5">Based on {{ bizReviewCount }} ratings</p>
+            <div class="space-y-1">
+              <p class="text-2xl sm:text-3xl font-bold text-stone-900">{{ b?.review_rating || '4.4' }} / 5</p>
+              <p class="text-xs sm:text-sm text-stone-500 font-medium">Client Rating</p>
             </div>
-
-            <div class="p-4 rounded-2xl bg-zinc-50">
-              <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">Specialty</p>
-              <p class="mt-1 font-serif text-lg font-bold text-zinc-900 truncate">{{ bizCategory }}</p>
-              <p class="text-xs text-zinc-500 mt-0.5">Professional Care</p>
+            <div class="space-y-1">
+              <p class="text-2xl sm:text-3xl font-bold text-stone-900">{{ b?.review_count || '800+' }}</p>
+              <p class="text-xs sm:text-sm text-stone-500 font-medium">Verified Reviews</p>
             </div>
-
-            <div class="p-4 rounded-2xl bg-zinc-50">
-              <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">Location</p>
-              <p class="mt-1 font-serif text-lg font-bold text-zinc-900 truncate">{{ bizBorough }}</p>
-              <p class="text-xs text-zinc-500 mt-0.5">{{ bizCity }}</p>
+            <div class="space-y-1">
+              <p class="text-2xl sm:text-3xl font-bold text-stone-900">7 Days</p>
+              <p class="text-xs sm:text-sm text-stone-500 font-medium">Open Every Week</p>
             </div>
-
-            <div class="p-4 rounded-2xl bg-zinc-50">
-              <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">Accessibility</p>
-              <p class="mt-1 font-serif text-lg font-bold text-zinc-900 truncate">Wheelchair Accessible</p>
-              <p class="text-xs text-zinc-500 mt-0.5">Restroom available</p>
+            <div class="space-y-1">
+              <p class="text-2xl sm:text-3xl font-bold text-stone-900">Accessible</p>
+              <p class="text-xs sm:text-sm text-stone-500 font-medium">Wheelchair Restroom</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- About Section -->
-      <section id="about" class="py-20 sm:py-28 bg-white scroll-mt-24">
+      <section id="about" class="py-20 lg:py-28 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-6 space-y-6">
-              <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-(--brand)">
-                About Our Salon
+              <div class="inline-flex items-center gap-2 text-(--brand-ink) font-semibold text-sm uppercase tracking-wider">
+                <span>About Our Salon</span>
               </div>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-                Dedicated to professional styling, care, and comfort
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+                Dedicated to professional care and relaxing experiences
               </h2>
-              <p class="text-zinc-600 text-base sm:text-lg leading-relaxed">
-                Located in the heart of {{ bizBorough }}, {{ bizTitle }} is a premier destination dedicated to delivering exceptional beauty and personal care services. Our experienced stylists and staff take the time to understand your unique preferences and hair type, ensuring you leave feeling confident and refreshed.
+              <p class="text-stone-600 leading-relaxed">
+                Located conveniently at Marina Commercial, Plaza # 16 Bahria, Corniche Road (opposite the Mini Golf Club) in Phase 4 Bahria Town, Rawalpindi, {{ cleanString(b?.title) || 'Allure Salon & Spa' }} provides a welcoming and clean environment for all your beauty and personal care needs.
               </p>
-              <p class="text-zinc-600 text-base leading-relaxed">
-                We maintain a clean, comfortable, and well-maintained environment where attention to detail and client satisfaction remain our top priorities.
+              <p class="text-stone-600 leading-relaxed">
+                Our experienced stylists and beauty professionals take the time to understand your individual preferences, ensuring every haircut, treatment, and session leaves you looking and feeling your absolute best.
               </p>
 
-              <div v-if="enabledAttributes.length > 0" class="pt-4">
-                <h3 class="text-sm font-semibold text-zinc-900 mb-3">Salon Amenities & Features</h3>
-                <div class="flex flex-wrap gap-2">
-                  <span v-for="attr in enabledAttributes" :key="attr" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">
-                    <UIcon name="i-lucide-check" class="size-3.5 text-(--brand)" />
-                    <span>{{ attr }}</span>
-                  </span>
+              <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                  <div class="p-2 rounded-lg bg-(--brand-soft) text-(--brand-ink)">
+                    <UIcon name="i-lucide-check-circle-2" class="size-5" />
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-stone-900 text-sm">Professional Team</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Skilled stylists dedicated to detail.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                  <div class="p-2 rounded-lg bg-(--brand-soft) text-(--brand-ink)">
+                    <UIcon name="i-lucide-shield-check" class="size-5" />
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-stone-900 text-sm">Clean & Maintained</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Relaxing and hygienic atmosphere.</p>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="lg:col-span-6">
-              <div class="grid grid-cols-2 gap-4">
-                <div class="space-y-4">
-                  <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100 shadow-md">
-                    <img v-if="galleryImages[0]" :src="galleryImages[0]" alt="Salon interior or service" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" @error="($event.target as HTMLElement).style.display = 'none'" />
+              <div class="bg-stone-100 rounded-2xl p-8 border border-stone-200 space-y-6">
+                <h3 class="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <UIcon name="i-lucide-info" class="size-5 text-(--brand-ink)" />
+                  <span>Visit Information</span>
+                </h3>
+                
+                <div class="space-y-4 text-sm text-stone-600 divide-y divide-stone-200">
+                  <div class="flex items-start gap-3 pt-3">
+                    <UIcon name="i-lucide-map-pin" class="size-5 text-stone-400 shrink-0 mt-0.5" />
+                    <div>
+                      <strong class="block text-stone-900">Address</strong>
+                      <span>{{ cleanString(b?.complete_address?.street) || cleanString(b?.address) }}</span>
+                      <span class="block text-xs text-stone-500 mt-0.5">Opposite Mini Golf Club, Phase 4 Bahria Town, Rawalpindi</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3 pt-4">
+                    <UIcon name="i-lucide-phone" class="size-5 text-stone-400 shrink-0 mt-0.5" />
+                    <div>
+                      <strong class="block text-stone-900">Phone Contact</strong>
+                      <a v-if="cleanString(b?.phone)" :to="`tel:${b.phone}`" class="text-(--brand-ink) hover:underline font-medium">{{ b.phone }}</a>
+                      <span v-else class="text-stone-400">Not provided</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3 pt-4">
+                    <UIcon name="i-lucide-clock" class="size-5 text-stone-400 shrink-0 mt-0.5" />
+                    <div>
+                      <strong class="block text-stone-900">Operating Hours</strong>
+                      <span>Open Daily: 10:30 AM – 8:00 PM</span>
+                    </div>
                   </div>
                 </div>
-                <div class="space-y-4 pt-8">
-                  <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100 shadow-md">
-                    <img v-if="galleryImages[1]" :src="galleryImages[1]" alt="Styling work" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" @error="($event.target as HTMLElement).style.display = 'none'" />
-                  </div>
+
+                <div v-if="cleanString(b?.phone)" class="pt-2">
+                  <UButton
+                    :to="`tel:${b.phone}`"
+                    block
+                    size="lg"
+                    class="bg-(--brand) hover:bg-(--brand-dark) text-white rounded-xl py-3"
+                    icon="i-lucide-phone"
+                  >
+                    Call to Book Appointment
+                  </UButton>
                 </div>
               </div>
             </div>
@@ -531,33 +578,39 @@ function handleContactSubmit() {
         </div>
       </section>
 
-      <!-- Services Section -->
-      <section id="services" class="py-20 sm:py-28 bg-zinc-50 scroll-mt-24">
+      <!-- Services / Offerings Section -->
+      <section id="services" class="py-20 lg:py-28 bg-stone-50 border-t border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Our Offerings</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-              Professional services tailored for you
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+              Our Professional Services
             </h2>
-            <p class="text-zinc-600 text-base sm:text-lg">
-              Explore our range of specialized beauty treatments and styling services designed to enhance your natural look.
+            <p class="text-stone-600 text-lg">
+              Expert care and styling services tailored to help you look and feel your confident best.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div v-for="srv in servicesList" :key="srv.title" class="bg-white p-8 rounded-3xl border border-zinc-200/70 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div
+              v-for="(service, index) in servicesList"
+              :key="index"
+              class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
+            >
               <div class="space-y-4">
-                <div class="size-12 rounded-2xl bg-(--brand-soft) text-(--brand) flex items-center justify-center">
-                  <UIcon :name="srv.icon" class="size-6" />
+                <div class="size-12 rounded-xl bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center">
+                  <UIcon :name="service.icon" class="size-6" />
                 </div>
-                <h3 class="font-serif text-xl font-semibold text-zinc-900">{{ srv.title }}</h3>
-                <p class="text-zinc-600 text-sm leading-relaxed">{{ srv.description }}</p>
+                <h3 class="text-xl font-bold text-stone-900">{{ service.name }}</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">{{ service.description }}</p>
               </div>
-              <div class="pt-6 mt-6 border-t border-zinc-100 flex items-center justify-between">
-                <span class="text-xs font-medium text-zinc-500">Professional Care</span>
-                <a :href="`tel:${bizPhone}`" class="text-xs font-semibold text-(--brand) hover:underline flex items-center gap-1">
-                  <span>Enquire</span>
-                  <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+              <div class="pt-6 mt-6 border-t border-stone-100">
+                <a
+                  v-if="cleanString(b?.phone)"
+                  :href="`tel:${b.phone}`"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-(--brand-ink) hover:underline"
+                >
+                  <span>Inquire or Book</span>
+                  <UIcon name="i-lucide-arrow-right" class="size-4" />
                 </a>
               </div>
             </div>
@@ -566,236 +619,216 @@ function handleContactSubmit() {
       </section>
 
       <!-- Gallery Section -->
-      <section v-if="galleryImages.length >= 3" id="gallery" class="py-20 sm:py-28 bg-white scroll-mt-24">
+      <section v-if="galleryImages.length > 0" id="gallery" class="py-20 lg:py-28 bg-white border-t border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Visual Showcase</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-              Moments and work from our salon
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+              Salon Gallery & Client Work
             </h2>
-            <p class="text-zinc-600 text-base sm:text-lg">
-              Browse photos capturing our salon environment and client transformations.
+            <p class="text-stone-600 text-lg">
+              A glimpse into our salon atmosphere and professional styling sessions.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="(img, idx) in galleryImages" :key="idx" class="aspect-square rounded-2xl overflow-hidden bg-zinc-100 shadow-xs border border-zinc-200/60">
-              <img :src="img" :alt="`${bizTitle} photo ${idx + 1}`" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" referrerpolicy="no-referrer" @error="($event.target as HTMLElement).style.display = 'none'" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div
+              v-for="(img, idx) in galleryImages"
+              :key="idx"
+              class="relative rounded-2xl overflow-hidden aspect-square bg-stone-100 border border-stone-200 shadow-xs"
+            >
+              <img
+                :src="img"
+                :alt="`Salon photo ${idx + 1}`"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Why Choose Us -->
-      <section class="py-20 sm:py-28 bg-zinc-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 space-y-6">
-              <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Why Choose Us</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-                Experience the difference in every visit
-              </h2>
-              <p class="text-zinc-600 text-base leading-relaxed">
-                Our clients consistently highlight our attentive service, professional expertise, and welcoming atmosphere. We strive to provide a relaxing space where your personal care needs are met with high standards.
-              </p>
-              <div class="pt-2">
-                <UButton :to="`tel:${bizPhone}`" size="lg" class="bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-full px-6">
-                  Schedule Your Visit
-                </UButton>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div class="bg-white p-6 rounded-2xl border border-zinc-200/70 shadow-xs space-y-3">
-                <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center">
-                  <UIcon name="i-lucide-user-check" class="size-5" />
-                </div>
-                <h3 class="font-serif text-lg font-semibold text-zinc-900">Experienced Stylists</h3>
-                <p class="text-zinc-600 text-sm leading-relaxed">Skilled professionals who listen carefully to your preferences and guide you on styling.</p>
-              </div>
-
-              <div class="bg-white p-6 rounded-2xl border border-zinc-200/70 shadow-xs space-y-3">
-                <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center">
-                  <UIcon name="i-lucide-shield-check" class="size-5" />
-                </div>
-                <h3 class="font-serif text-lg font-semibold text-zinc-900">Clean & Well-Maintained</h3>
-                <p class="text-zinc-600 text-sm leading-relaxed">A pristine environment prioritizing hygiene and your comfort throughout your service.</p>
-              </div>
-
-              <div class="bg-white p-6 rounded-2xl border border-zinc-200/70 shadow-xs space-y-3">
-                <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center">
-                  <UIcon name="i-lucide-heart" class="size-5" />
-                </div>
-                <h3 class="font-serif text-lg font-semibold text-zinc-900">Welcoming Atmosphere</h3>
-                <p class="text-zinc-600 text-sm leading-relaxed">Friendly and cooperative staff dedicated to making your salon visit enjoyable.</p>
-              </div>
-
-              <div class="bg-white p-6 rounded-2xl border border-zinc-200/70 shadow-xs space-y-3">
-                <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center">
-                  <UIcon name="i-lucide-star" class="size-5" />
-                </div>
-                <h3 class="font-serif text-lg font-semibold text-zinc-900">Highly Rated</h3>
-                <p class="text-zinc-600 text-sm leading-relaxed">Backed by hundreds of positive client reviews praising our quality and attention to detail.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Mid-page CTA -->
-      <section class="py-16 bg-(--brand) text-white text-center">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-balance">
-            Ready to refresh your look at {{ bizTitle }}?
-          </h2>
-          <p class="text-rose-100 text-base sm:text-lg max-w-2xl mx-auto text-pretty">
-            Contact us today to book an appointment or inquire about our professional beauty and spa services.
-          </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <UButton :to="`tel:${bizPhone}`" size="xl" class="bg-white hover:bg-zinc-100 text-zinc-900 font-semibold rounded-full px-8 shadow-sm">
-              Call {{ bizPhone }}
-            </UButton>
-            <UButton to="#contact" variant="outline" size="xl" class="border-white/30 text-white hover:bg-white/10 font-medium rounded-full px-8">
-              Send an Enquiry
-            </UButton>
-          </div>
-        </div>
-      </section>
-
-      <!-- Reviews Section -->
-      <section id="reviews" class="py-20 sm:py-28 bg-white scroll-mt-24">
+      <!-- Customer Reviews Section -->
+      <section id="reviews" class="py-20 lg:py-28 bg-stone-50 border-t border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div class="space-y-4">
-              <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Client Feedback</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-                Selected reviews from our clients
+            <div class="space-y-3">
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+                Selected Client Reviews
               </h2>
-              <p class="text-zinc-600 text-base sm:text-lg">
-                Read what our visitors have to say about their experiences at our salon.
+              <p class="text-stone-600 text-lg">
+                Read authentic experiences shared by our valued clients on Google.
               </p>
             </div>
-            <div class="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/60 shrink-0">
-              <div class="text-3xl font-serif font-bold text-zinc-900">{{ bizRating }}</div>
+            <div v-if="b?.review_rating" class="flex items-center gap-4 bg-white px-6 py-4 rounded-2xl border border-stone-200 shadow-xs">
+              <div class="text-3xl font-bold text-stone-900">{{ b.review_rating }}</div>
               <div>
-                <div class="flex text-amber-500">
-                  <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-4 fill-amber-500" />
+                <div class="flex items-center text-amber-500">
+                  <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-4 fill-current" />
                 </div>
-                <p class="text-xs text-zinc-500 mt-1">Based on {{ bizReviewCount }} Google reviews</p>
+                <div class="text-xs text-stone-500 font-medium mt-0.5">Based on {{ b.review_count }} reviews</div>
               </div>
             </div>
           </div>
 
           <div v-if="reviewsList.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div v-for="(rev, idx) in reviewsList" :key="idx" class="bg-zinc-50 p-8 rounded-3xl border border-zinc-200/70 flex flex-col justify-between space-y-6">
+            <div
+              v-for="(rev, idx) in reviewsList"
+              :key="idx"
+              class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs flex flex-col justify-between space-y-4"
+            >
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
-                  <div class="flex text-amber-500">
-                    <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-3.5" :class="i <= rev.rating ? 'fill-amber-500' : 'text-zinc-300'" />
+                  <div class="flex items-center gap-3">
+                    <img
+                      v-if="rev.avatar"
+                      :src="rev.avatar"
+                      :alt="rev.name"
+                      class="size-10 rounded-full object-cover"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div v-else class="size-10 rounded-full bg-(--brand-soft) text-(--brand-ink) font-bold flex items-center justify-center text-sm">
+                      {{ rev.name.charAt(0) }}
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-stone-900 text-sm">{{ rev.name }}</h3>
+                      <p class="text-xs text-stone-400">{{ rev.date }}</p>
+                    </div>
                   </div>
-                  <span class="text-xs text-zinc-500">{{ rev.when }}</span>
+                  <div class="flex items-center text-amber-500">
+                    <UIcon v-for="i in rev.rating" :key="i" name="i-lucide-star" class="size-3.5 fill-current" />
+                  </div>
                 </div>
-                <p class="text-zinc-700 text-sm leading-relaxed italic line-clamp-6">"{{ rev.text }}"</p>
+
+                <p class="text-sm text-stone-600 leading-relaxed line-clamp-6">
+                  "{{ rev.text }}"
+                </p>
               </div>
-              <div class="pt-4 border-t border-zinc-200/60 flex items-center gap-3">
-                <div class="size-9 rounded-full bg-(--brand-soft) text-(--brand) flex items-center justify-center font-serif font-semibold text-sm">
-                  {{ rev.name.charAt(0) }}
-                </div>
-                <div>
-                  <p class="text-sm font-semibold text-zinc-900">{{ rev.name }}</p>
-                  <p class="text-xs text-zinc-500">Verified Client</p>
-                </div>
+
+              <div class="pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
+                <span>Verified Google Review</span>
+                <span class="text-stone-500 font-medium">★★★★★</span>
               </div>
             </div>
           </div>
-
-          <div v-else class="text-center py-12 text-zinc-500">
+          <div v-else class="text-center py-12 text-stone-500">
             No reviews available at the moment.
           </div>
         </div>
       </section>
 
       <!-- Opening Hours Section -->
-      <section id="hours" class="py-20 sm:py-28 bg-zinc-50 scroll-mt-24">
+      <section id="hours" class="py-20 lg:py-28 bg-white border-t border-stone-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
-            <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Operating Hours</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-              When we are open
+          <div class="text-center space-y-4 mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+              Opening Hours
             </h2>
-            <p class="text-zinc-600 text-base sm:text-lg">
-              Visit us during our standard weekly operating hours.
+            <p class="text-stone-600 text-lg">
+              Visit us during our regular operating hours throughout the week.
             </p>
           </div>
 
-          <div class="bg-white rounded-3xl border border-zinc-200/70 shadow-xs overflow-hidden">
-            <div class="divide-y divide-zinc-100">
-              <div v-for="item in openHoursMap" :key="item.day" class="px-6 sm:px-8 py-4 flex items-center justify-between text-sm sm:text-base" :class="item.day === todayName ? 'bg-(--brand-soft)/50 font-semibold text-(--brand-ink)' : 'text-zinc-700'">
+          <div class="bg-stone-50 rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs">
+            <div v-if="hoursRecord.length > 0" class="divide-y divide-stone-200">
+              <div
+                v-for="(item, idx) in hoursRecord"
+                :key="idx"
+                class="py-3.5 flex items-center justify-between text-sm sm:text-base"
+                :class="item.day === activeDay ? 'font-bold text-(--brand-ink) bg-(--brand-soft)/50 -mx-4 px-4 rounded-lg' : 'text-stone-700'"
+              >
                 <div class="flex items-center gap-2">
                   <span>{{ item.day }}</span>
-                  <span v-if="item.day === todayName" class="text-xs px-2 py-0.5 rounded-full bg-(--brand) text-white font-normal">Today</span>
+                  <span v-if="item.day === activeDay" class="text-xs px-2 py-0.5 rounded-full bg-(--brand) text-white font-medium">Today</span>
                 </div>
-                <span class="font-medium text-zinc-900">{{ item.hours }}</span>
+                <div class="font-medium text-stone-900">
+                  <span v-for="(time, tIdx) in item.times" :key="tIdx">{{ time }}</span>
+                </div>
               </div>
+            </div>
+            <div v-else class="text-center py-8 text-stone-500">
+              Operating hours information is currently unavailable.
+            </div>
+
+            <div v-if="cleanString(b?.phone)" class="mt-8 pt-6 border-t border-stone-200 text-center">
+              <p class="text-sm text-stone-600 mb-4">Have questions about our availability or services?</p>
+              <UButton
+                :to="`tel:${b.phone}`"
+                size="lg"
+                class="bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-xl px-8"
+                icon="i-lucide-phone"
+              >
+                Call {{ b.phone }}
+              </UButton>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Location Section -->
-      <section id="location" class="py-20 sm:py-28 bg-white scroll-mt-24">
+      <section class="py-20 lg:py-28 bg-stone-50 border-t border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 space-y-6">
-              <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Find Us</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-                Conveniently located in {{ bizBorough }}
-              </h2>
-              <p class="text-zinc-600 text-base leading-relaxed">
-                {{ bizAddress }}
-              </p>
+          <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+              Our Location & Directions
+            </h2>
+            <p class="text-stone-600 text-lg">
+              Easily find our salon in Bahria Town, Rawalpindi.
+            </p>
+          </div>
 
-              <div class="space-y-4 pt-2">
-                <div class="flex items-center gap-3 text-zinc-700">
-                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-phone" class="size-5" />
-                  </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-6 bg-white p-8 rounded-2xl border border-stone-200 shadow-xs">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-(--brand-ink) uppercase tracking-wider">Address Details</span>
+                <h3 class="text-xl font-bold text-stone-900">{{ cleanString(b?.title) || 'Allure Salon & Spa' }}</h3>
+              </div>
+
+              <div class="space-y-4 text-sm text-stone-600">
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-map-pin" class="size-5 text-stone-400 shrink-0 mt-0.5" />
                   <div>
-                    <p class="text-xs text-zinc-500 font-medium">Phone Number</p>
-                    <a :href="`tel:${bizPhone}`" class="text-sm font-semibold text-zinc-900 hover:text-(--brand)">{{ bizPhone }}</a>
+                    <p class="font-medium text-stone-900">{{ cleanString(b?.complete_address?.street) || cleanString(b?.address) }}</p>
+                    <p class="text-stone-500 mt-0.5">Opposite Mini Golf Club, Phase 4 Bahria Town, Rawalpindi, 48000</p>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-3 text-zinc-700">
-                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-map-pin" class="size-5" />
-                  </div>
-                  <div>
-                    <p class="text-xs text-zinc-500 font-medium">Directions</p>
-                    <a :href="mapExternalUrl" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-(--brand) hover:underline flex items-center gap-1">
-                      <span>Open in Google Maps</span>
-                      <UIcon name="i-lucide-external-link" class="size-3.5" />
-                    </a>
-                  </div>
+                <div v-if="cleanString(b?.phone)" class="flex items-center gap-3">
+                  <UIcon name="i-lucide-phone" class="size-5 text-stone-400 shrink-0" />
+                  <a :href="`tel:${b.phone}`" class="font-medium text-(--brand-ink) hover:underline">{{ b.phone }}</a>
                 </div>
+              </div>
+
+              <div class="pt-4">
+                <UButton
+                  v-if="b?.latitude && b?.longitude"
+                  :to="`https://www.google.com/maps/search/?api=1&query=${b.latitude},${b.longitude}`"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  block
+                  size="lg"
+                  variant="outline"
+                  class="border-stone-300 text-stone-700 hover:bg-stone-100 rounded-xl"
+                  icon="i-lucide-external-link"
+                >
+                  Open in Google Maps
+                </UButton>
               </div>
             </div>
 
             <div class="lg:col-span-7">
-              <div class="aspect-video w-full rounded-3xl overflow-hidden shadow-md border border-zinc-200/70 bg-zinc-100">
-                <iframe 
-                  v-if="mapEmbedUrl" 
-                  :src="mapEmbedUrl" 
-                  width="100%" 
-                  height="100%" 
-                  style="border:0;" 
-                  allowfullscreen="" 
-                  loading="lazy" 
+              <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-xs bg-stone-200 h-[400px]">
+                <iframe
+                  v-if="b?.latitude && b?.longitude"
+                  class="w-full h-full border-0"
+                  loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
+                  :src="`https://maps.google.com/maps?q=${b.latitude},${b.longitude}&z=15&output=embed`"
                   title="Salon Location Map"
                 ></iframe>
-                <div v-else class="w-full h-full flex items-center justify-center text-zinc-500">
-                  Map location unavailable
+                <div v-else class="w-full h-full flex items-center justify-center text-stone-500 bg-stone-100">
+                  <p class="text-sm">Map coordinates unavailable.</p>
                 </div>
               </div>
             </div>
@@ -804,28 +837,31 @@ function handleContactSubmit() {
       </section>
 
       <!-- FAQ Section -->
-      <section id="faq" class="py-20 sm:py-28 bg-zinc-50 scroll-mt-24">
+      <section class="py-20 lg:py-28 bg-white border-t border-stone-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
-            <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">FAQ</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-              Frequently asked questions
+          <div class="text-center space-y-4 mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+              Frequently Asked Questions
             </h2>
-            <p class="text-zinc-600 text-base sm:text-lg">
-              Find quick answers about our services, location, and operating hours.
+            <p class="text-stone-600 text-lg">
+              Quick answers about our salon, location, and services.
             </p>
           </div>
 
           <div class="space-y-4">
-            <details v-for="(item, idx) in faqList" :key="idx" class="group bg-white rounded-2xl border border-zinc-200/70 p-6 shadow-xs [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex items-center justify-between cursor-pointer font-serif text-lg font-semibold text-zinc-900">
-                <span>{{ item.q }}</span>
-                <span class="size-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center group-open:rotate-180 transition-transform">
-                  <UIcon name="i-lucide-chevron-down" class="size-4" />
+            <details
+               v-for="(faq, idx) in faqsList"
+              :key="idx"
+              class="group bg-stone-50 rounded-2xl p-6 border border-stone-200 open:bg-white open:shadow-xs transition-all"
+            >
+              <summary class="flex items-center justify-between cursor-pointer font-semibold text-stone-900 text-lg list-none">
+                <span>{{ faq.q }}</span>
+                <span class="transition-transform group-open:rotate-180 text-stone-400">
+                  <UIcon name="i-lucide-chevron-down" class="size-5" />
                 </span>
               </summary>
-              <p class="mt-4 text-zinc-600 text-base leading-relaxed">
-                {{ item.a }}
+              <p class="mt-4 text-stone-600 text-sm sm:text-base leading-relaxed">
+                {{ faq.a }}
               </p>
             </details>
           </div>
@@ -833,191 +869,234 @@ function handleContactSubmit() {
       </section>
 
       <!-- Contact Section -->
-      <section id="contact" class="py-20 sm:py-28 bg-white scroll-mt-24">
+      <section id="contact" class="py-20 lg:py-28 bg-stone-50 border-t border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-5 space-y-6">
-              <span class="text-xs font-semibold tracking-wider uppercase text-(--brand)">Get in Touch</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-                We would love to hear from you
-              </h2>
-              <p class="text-zinc-600 text-base leading-relaxed">
-                Have questions about our services or want to book an appointment? Reach out to us via phone or send a message using our contact form.
-              </p>
+          <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+              Get in Touch
+            </h2>
+            <p class="text-stone-600 text-lg">
+              Contact our reception or send us an enquiry directly.
+            </p>
+          </div>
 
-              <div class="space-y-4 pt-4 border-t border-zinc-100">
-                <div class="flex items-center gap-3 text-zinc-700">
-                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center shrink-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <!-- Contact Info Column -->
+            <div class="lg:col-span-5 space-y-8 bg-white p-8 rounded-2xl border border-stone-200 shadow-xs">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-(--brand-ink) uppercase tracking-wider">Direct Contact</span>
+                <h3 class="text-2xl font-bold text-stone-900">We'd love to hear from you</h3>
+                <p class="text-sm text-stone-600">
+                  Reach out by phone or visit us during operating hours for prompt assistance.
+                </p>
+              </div>
+
+              <div class="space-y-6 text-sm">
+                <div v-if="cleanString(b?.phone)" class="flex items-start gap-4">
+                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center shrink-0">
                     <UIcon name="i-lucide-phone" class="size-5" />
                   </div>
                   <div>
-                    <p class="text-xs text-zinc-500 font-medium">Phone</p>
-                    <a :href="`tel:${bizPhone}`" class="text-sm font-semibold text-zinc-900 hover:text-(--brand)">{{ bizPhone }}</a>
+                    <strong class="block text-stone-900 text-base">Phone</strong>
+                    <a :href="`tel:${b.phone}`" class="text-(--brand-ink) hover:underline font-medium text-base">{{ b.phone }}</a>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-3 text-zinc-700">
-                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand) flex items-center justify-center shrink-0">
+                <div class="flex items-start gap-4">
+                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center shrink-0">
                     <UIcon name="i-lucide-map-pin" class="size-5" />
                   </div>
                   <div>
-                    <p class="text-xs text-zinc-500 font-medium">Address</p>
-                    <p class="text-sm font-semibold text-zinc-900">{{ bizAddress }}</p>
+                    <strong class="block text-stone-900 text-base">Location</strong>
+                    <span class="text-stone-600">{{ cleanString(b?.complete_address?.street) || cleanString(b?.address) }}</span>
+                    <span class="block text-stone-500 mt-0.5">Phase 4 Bahria Town, Rawalpindi</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="size-10 rounded-xl bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-clock" class="size-5" />
+                  </div>
+                  <div>
+                    <strong class="block text-stone-900 text-base">Hours</strong>
+                    <span class="text-stone-600">Open Daily: 10:30 AM – 8:00 PM</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="lg:col-span-7 bg-zinc-50 p-8 sm:p-10 rounded-3xl border border-zinc-200/70 shadow-xs">
-              <h3 class="font-serif text-2xl font-bold text-zinc-900 mb-2">Send us a message</h3>
-              <p class="text-zinc-600 text-sm mb-6">Fill out the form below to prepare your enquiry.</p>
+            <!-- Contact Form Column -->
+            <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-stone-200 shadow-xs">
+              <form @submit.prevent="handleContactSubmit" class="space-y-6">
+                <div class="space-y-2">
+                  <h3 class="text-xl font-bold text-stone-900">Send a Message</h3>
+                  <p class="text-sm text-stone-600">Fill out the form below to prepare your enquiry message.</p>
+                </div>
 
-              <form @submit.prevent="handleContactSubmit" class="space-y-5">
                 <!-- Honeypot -->
                 <div class="hidden" aria-hidden="true">
                   <label for="website">Website</label>
-                  <input type="text" id="website" v-model="formWebsite" tabindex="-1" autocomplete="off" />
+                  <input type="text" id="website" v-model="contactForm.website" tabindex="-1" autocomplete="off" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div class="space-y-2">
-                    <label for="name" class="block text-sm font-medium text-zinc-700">Your Name <span class="text-rose-600">*</span></label>
-                    <input 
-                      type="text" 
-                      id="name" 
-                      v-model="formName" 
-                      required 
-                      maxlength="100" 
+                    <label for="name" class="block text-sm font-semibold text-stone-900">Your Name <span class="text-rose-600">*</span></label>
+                    <input
+                      type="text"
+                      id="name"
+                      v-model="contactForm.name"
+                      required
+                      maxlength="100"
                       autocomplete="name"
-                      class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-zinc-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-(--brand)"
-                      placeholder="Enter your full name"
+                      class="w-full rounded-xl border border-stone-300 px-4 py-3 text-stone-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
+                      placeholder="Enter your name"
                     />
                   </div>
 
                   <div class="space-y-2">
-                    <label for="email" class="block text-sm font-medium text-zinc-700">Email Address <span class="text-rose-600">*</span></label>
-                    <input 
-                      type="email" 
-                      id="email" 
-                      v-model="formEmail" 
-                      required 
-                      maxlength="254" 
+                    <label for="email" class="block text-sm font-semibold text-stone-900">Your Email <span class="text-rose-600">*</span></label>
+                    <input
+                      type="email"
+                      id="email"
+                      v-model="contactForm.email"
+                      required
+                      maxlength="254"
                       autocomplete="email"
-                      class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-zinc-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-(--brand)"
-                      placeholder="your.email@example.com"
+                      class="w-full rounded-xl border border-stone-300 px-4 py-3 text-stone-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
+                      placeholder="name@example.com"
                     />
                   </div>
                 </div>
 
                 <div class="space-y-2">
-                  <label for="phone" class="block text-sm font-medium text-zinc-700">Phone Number (Optional)</label>
-                  <input 
-                    type="tel" 
-                    id="phone" 
-                    v-model="formPhone" 
-                    maxlength="30" 
+                  <label for="phone" class="block text-sm font-semibold text-stone-900">Phone Number (Optional)</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    v-model="contactForm.phone"
+                    maxlength="30"
                     autocomplete="tel"
-                    class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-zinc-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-(--brand)"
-                    placeholder="+92..."
+                    class="w-full rounded-xl border border-stone-300 px-4 py-3 text-stone-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
+                    placeholder="+92 ..."
                   />
                 </div>
 
                 <div class="space-y-2">
-                  <label for="message" class="block text-sm font-medium text-zinc-700">Message <span class="text-rose-600">*</span></label>
-                  <textarea 
-                    id="message" 
-                    v-model="formMessage" 
-                    required 
-                    rows="4" 
+                  <label for="message" class="block text-sm font-semibold text-stone-900">Message <span class="text-rose-600">*</span></label>
+                  <textarea
+                    id="message"
+                    v-model="contactForm.message"
+                    required
+                    rows="4"
                     maxlength="2000"
-                    class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-zinc-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-(--brand)"
+                    class="w-full rounded-xl border border-stone-300 px-4 py-3 text-stone-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
                     placeholder="How can we help you?"
                   ></textarea>
                 </div>
 
-                <div>
-                  <button 
-                    type="submit" 
-                    class="w-full py-3.5 px-6 rounded-xl bg-(--brand) hover:bg-(--brand-dark) text-white font-medium text-sm transition-colors shadow-xs flex items-center justify-center gap-2"
+                <div v-if="formMessage" :class="formStatus === 'error' ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200'" class="p-4 rounded-xl border text-sm font-medium" aria-live="polite">
+                  {{ formMessage }}
+                </div>
+
+                <div class="space-y-3 pt-2">
+                  <button
+                    type="submit"
+                    class="w-full bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-xl py-3.5 px-6 shadow-sm transition-colors text-base flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                   >
-                    <span>Send Enquiry</span>
+                    <span>Send Message via Email App</span>
                     <UIcon name="i-lucide-send" class="size-4" />
                   </button>
-                  <p class="mt-2 text-xs text-zinc-500 text-center">
+                  <p class="text-xs text-stone-500 text-center">
                     This form opens your email app with your message ready to send.
                   </p>
                 </div>
-
-                <div v-if="formFeedback" aria-live="polite" class="p-4 rounded-xl text-sm" :class="formStatus === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'">
-                  {{ formFeedback }}
-                </div>
               </form>
             </div>
+
           </div>
         </div>
       </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-zinc-900 text-zinc-400 py-16 border-t border-zinc-800">
+    <footer class="bg-stone-900 text-stone-400 py-16 border-t border-stone-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          
           <div class="space-y-4">
-            <h3 class="font-serif text-xl font-semibold text-white">{{ bizTitle }}</h3>
-            <p class="text-sm leading-relaxed text-zinc-400">
-              Professional beauty treatments, hair styling, and spa services in {{ bizBorough }}, {{ bizCity }}.
+            <div class="flex items-center gap-2 text-white font-bold text-lg">
+              <span class="size-8 rounded-lg bg-(--brand) text-white flex items-center justify-center">A</span>
+              <span>{{ cleanString(b?.title) || 'Allure Salon & Spa' }}</span>
+            </div>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              Professional beauty salon and spa services located in Bahria Town, Rawalpindi. Dedicated to quality care and client comfort.
             </p>
           </div>
 
-          <div class="space-y-4">
-            <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Quick Links</h4>
+          <div class="space-y-3">
+            <h3 class="text-white font-semibold text-sm uppercase tracking-wider">Quick Links</h3>
             <ul class="space-y-2 text-sm">
               <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
               <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+              <li><a v-if="galleryImages.length > 0" href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
               <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+              <li><a href="#hours" class="hover:text-white transition-colors">Hours</a></li>
               <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
 
-          <div class="space-y-4">
-            <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Contact Info</h4>
-            <ul class="space-y-2 text-sm">
-              <li class="flex items-center gap-2">
-                <UIcon name="i-lucide-phone" class="size-4 text-(--brand)" />
-                <a :href="`tel:${bizPhone}`" class="hover:text-white">{{ bizPhone }}</a>
-              </li>
-              <li class="flex items-start gap-2">
-                <UIcon name="i-lucide-map-pin" class="size-4 text-(--brand) mt-0.5 shrink-0" />
-                <span>{{ bizAddress }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="space-y-4">
-            <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Hours</h4>
-            <p class="text-sm leading-relaxed text-zinc-400">
-              Open Daily<br />
-              10:30 AM – 8:00 PM
+          <div class="space-y-3">
+            <h3 class="text-white font-semibold text-sm uppercase tracking-wider">Location</h3>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              {{ cleanString(b?.complete_address?.street) || cleanString(b?.address) }}<br />
+              Phase 4 Bahria Town, Rawalpindi, 48000
             </p>
           </div>
+
+          <div class="space-y-3">
+            <h3 class="text-white font-semibold text-sm uppercase tracking-wider">Contact</h3>
+            <p v-if="cleanString(b?.phone)" class="text-sm text-stone-400">
+              Phone: <a :href="`tel:${b.phone}`" class="text-white hover:underline">{{ b.phone }}</a>
+            </p>
+            <p class="text-sm text-stone-400">
+              Open Daily: 10:30 AM – 8:00 PM
+            </p>
+          </div>
+
         </div>
 
-        <div class="pt-8 border-t border-zinc-800 text-center text-xs text-zinc-500">
-          <p>&copy; {{ new Date().getFullYear() }} {{ bizTitle }}. All rights reserved.</p>
+        <div class="pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+          <p>© {{ new Date().getFullYear() }} {{ cleanString(b?.title) || 'Allure Salon & Spa' }}. All rights reserved.</p>
+          <p>Professional beauty salon services in Rawalpindi, Pakistan.</p>
         </div>
       </div>
     </footer>
 
     <!-- Mobile Sticky Action Bar -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-zinc-200 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center gap-3 shadow-lg">
-      <a :href="`tel:${bizPhone}`" class="flex-1 py-3 px-4 rounded-xl bg-zinc-100 text-zinc-900 font-semibold text-sm flex items-center justify-center gap-2">
-        <UIcon name="i-lucide-phone" class="size-4 text-(--brand)" />
-        <span>Call Now</span>
-      </a>
-      <UButton :to="`tel:${bizPhone}`" color="neutral" size="lg" class="flex-1 bg-(--brand) text-white font-semibold rounded-xl flex items-center justify-center gap-2">
-        <span>Book Visit</span>
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 pb-[env(safe-area-inset-bottom)] flex items-center gap-3">
+      <UButton
+        v-if="cleanString(b?.phone)"
+        :to="`tel:${b.phone}`"
+        block
+        size="lg"
+        class="flex-1 bg-(--brand) hover:bg-(--brand-dark) text-white font-medium rounded-xl py-3 justify-center shadow-xs"
+        icon="i-lucide-phone"
+      >
+        Call Now
+      </UButton>
+      <UButton
+        to="#contact"
+        block
+        size="lg"
+        variant="outline"
+        class="flex-1 border-stone-300 text-stone-700 hover:bg-stone-100 font-medium rounded-xl py-3 justify-center"
+        icon="i-lucide-mail"
+      >
+        Enquiry
       </UButton>
     </div>
+
   </div>
 </template>
